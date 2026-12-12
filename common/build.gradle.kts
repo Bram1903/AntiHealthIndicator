@@ -1,31 +1,11 @@
 plugins {
-    antihealthindicator.`java-conventions`
-    `ahi-version`
-    `java-library`
+    id("antihealthindicator.java")
 }
 
 dependencies {
-    api(project(":api"))
-    compileOnlyApi(libs.packetevents.api)
-    compileOnlyApi(libs.bundles.adventure)
-    compileOnlyApi(libs.bundles.adventure.serializers)
-    compileOnlyApi(libs.snakeyaml)
-    compileOnlyApi(libs.lombok)
-    compileOnly(libs.guava)
-    annotationProcessor(libs.lombok)
-}
-
-// So that SNAPSHOT is always the latest SNAPSHOT
-configurations.all {
-    resolutionStrategy.cacheDynamicVersionsFor(0, TimeUnit.SECONDS)
-}
-
-tasks {
-    withType<JavaCompile> {
-        dependsOn(generateVersionsFile)
-    }
-
-    generateVersionsFile {
-        packageName = "com.deathmotion.antihealthindicator.util"
-    }
+    compileOnly(libs.conduit.api)
+    // the loggers the platforms hand a plugin, each brought by the platforms that use it
+    compileOnly(libs.slf4j.api)
+    compileOnly(libs.log4j.api)
+    testImplementation(libs.conduit.api)
 }

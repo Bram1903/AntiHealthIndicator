@@ -1,19 +1,39 @@
 pluginManagement {
+    includeBuild("build-logic")
+}
+
+dependencyResolutionManagement {
+    repositoriesMode = RepositoriesMode.FAIL_ON_PROJECT_REPOS
     repositories {
-        gradlePluginPortal()
+        mavenLocal {
+            content { includeGroup("com.deathmotion.conduit") }
+        }
+        mavenCentral()
+        maven("https://repo.papermc.io/repository/maven-public/")
+        maven("https://repo.spongepowered.org/repository/maven-public/") {
+            content { includeGroup("org.spongepowered") }
+        }
+        maven("https://maven.fabricmc.net/") {
+            content { includeGroup("net.fabricmc") }
+        }
+        maven("https://maven.neoforged.net/releases/") {
+            content {
+                includeGroup("net.neoforged")
+                includeGroup("net.neoforged.fancymodloader")
+            }
+        }
     }
 }
 
-plugins {
-    id("org.gradle.toolchains.foojay-resolver-convention") version "1.0.0"
-}
-
 rootProject.name = "AntiHealthIndicator"
-include(":api")
+
 include(":common")
-include(":platforms:bukkit")
-include(":platforms:velocity")
-include(":platforms:bungeecord")
-include(":platforms:sponge")
-include(":tests:api-bukkit-test-plugin")
-include(":tests:api-velocity-test-plugin")
+include(
+    ":platforms:bukkit",
+    ":platforms:velocity",
+    ":platforms:bungeecord",
+    ":platforms:sponge",
+    ":platforms:fabric",
+    ":platforms:neoforge",
+    ":platforms:minestom",
+)

@@ -1,32 +1,28 @@
 name: AntiHealthIndicator
-author: Bram
-description: A plugin that prevents hackers and modders from seeing the health of other players.
-website: https://github.com/Bram1903/AntiHealthIndicator
-main: com.deathmotion.antihealthindicator.AHIBukkit
-version: ${version}
+version: '${version}'
+main: com.deathmotion.antihealthindicator.bukkit.AntiHealthIndicatorPlugin
+# the lowest a server does not read as legacy, which a server before 1.13 does not read at all
 api-version: '1.13'
 folia-supported: true
-load: POSTWORLD
+depend: [Conduit]
+author: Bram
+description: Prevents hackers and modders from seeing the health of other players.
+website: https://github.com/Bram1903/AntiHealthIndicator
 commands:
-  AntiHealthIndicator:
-    description: Base command for AntiHealthIndicator.
-    aliases:
-      - ahi
+  antihealthindicator:
+    description: Shows information about AntiHealthIndicator or reloads its configuration.
+    usage: /<command> [info|reload]
+    aliases: [ahi]
 permissions:
   AntiHealthIndicator.Notify:
-    description: "This permission allows players to be notified when an update is found."
+    description: Tells the player when a newer release of the plugin exists.
     default: op
   AntiHealthIndicator.Bypass:
-    description: "This permission prevents the player from receiving spoofed data."
+    description: Shows the player everything as the server sent it.
     default: false
   AntiHealthIndicator.Info:
-    description: "This permission allows players to see basic information about the plugin."
+    description: Allows /antihealthindicator info.
     default: true
   AntiHealthIndicator.Reload:
-    description: "This permission allows players to reload the configuration."
+    description: Allows /antihealthindicator reload.
     default: op
-  AntiHealthIndicator.Debug:
-    description: "This permission allows players to see debug messages."
-    default: op
-depend:
-  - packetevents

@@ -13,18 +13,17 @@
 ## Overview
 
 The **AntiHealthIndicator** plugin prevents hackers and modders from seeing other players' health. Designed to be
-lightweight with minimal server performance impact, it modifies packets directly, making it impossible to bypass. Logic
-executes asynchronously to minimize server load. Additional features include hiding durability, enchantments, item stack
-amounts, player saturation, absorption, and XP.
+lightweight with minimal server performance impact, it modifies packets directly, making it impossible to bypass. Additional features include hiding durability, enchantments, item stack amounts, attributes, player saturation,
+absorption, and XP.
 
-### Requires PacketEvents
+### Requires Conduit
 
-Ensure the [PacketEvents](https://modrinth.com/plugin/packetevents) library is installed on your server.
+Ensure the Conduit packet library is installed on your server.
 
 ## Table of Contents
 
 - [Overview](#overview)
-    - [Requires PacketEvents](#requires-packetevents)
+    - [Requires Conduit](#requires-conduit)
 - [Showcase](#showcase)
 - [Supported Platforms & Versions](#supported-platforms--versions)
 - [Spoofers](#spoofers)
@@ -45,10 +44,16 @@ Ensure the [PacketEvents](https://modrinth.com/plugin/packetevents) library is i
 
 | Platform                           | Supported Versions |
 |------------------------------------|--------------------|
-| Bukkit (Spigot, Paper, Folia etc.) | 1.8.8 - 26.2       |
+| Bukkit (Spigot, Paper, Folia etc.) | 1.8.8 - 26.4       |
 | Velocity                           | Latest Major       |
-| BungeeCord (or any forks)          | Latest Major       |
-| Sponge                             | Latest Major       |
+| BungeeCord                         | Latest Major       |
+| Sponge                             | 1.19.4 - 26.4      |
+| Fabric                             | 1.14.4 - 26.4      |
+| NeoForge                           | 1.20.2 - 26.4      |
+| Minestom                           | 26.4               |
+
+On Fabric, NeoForge and Minestom it hides alone, with no command and no permissions. On Minestom the server's own
+`main` calls `AntiHealthIndicatorMinestom.install(folder)` once Conduit is installed.
 
 ## Spoofers
 
@@ -63,6 +68,7 @@ The plugin includes various spoofing features:
 - Item Durability
 - Item Enchantments
 - Item Stack Amount
+- Attributes
 
 ## Commands
 
@@ -74,12 +80,12 @@ Operators (OPs) have these permissions by default, except for `AntiHealthIndicat
 
 - `AntiHealthIndicator.Notify` - Notifies player of updates.
 - `AntiHealthIndicator.Bypass` - Prevents receiving spoofed data
+- `AntiHealthIndicator.Info` - Grants access to the `/antihealthindicator info` command. Everyone has it by default.
 - `AntiHealthIndicator.Reload` - Grants access to the `/antihealthindicator reload` command.
-- `AntiHealthIndicator.Debug` - Receives debug messages if debugging is enabled.
 
 ## Installation
 
-1. **Prerequisites**: Install [PacketEvents](https://modrinth.com/plugin/packetevents).
+1. **Prerequisites**: Install Conduit.
 2. **Download**: Get the latest release from
    the [GitHub release page](https://github.com/Bram1903/AntiHealthIndicator/releases/latest).
 3. **Installation**: Move the downloaded plugin to your server's plugins directory.
@@ -90,7 +96,7 @@ Operators (OPs) have these permissions by default, except for `AntiHealthIndicat
 
 ### Prerequisites
 
-- Java Development Kit (JDK) version 21 or higher
+- Java Development Kit (JDK) version 25 or higher
 - [Git](https://git-scm.com/downloads)
 
 ### Steps
@@ -106,7 +112,7 @@ Operators (OPs) have these permissions by default, except for `AntiHealthIndicat
    ```
 
 3. **Compile the Source Code**:
-   Use the Gradle wrapper to compile and generate the plugin JAR file:
+   Use the Gradle wrapper to compile and generate a JAR file for each platform, under `platforms/<platform>/build/libs`:
 
    <details>
    <summary><strong>Linux / macOS</strong></summary>

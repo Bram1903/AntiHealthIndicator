@@ -1,0 +1,35 @@
+{
+  "loader": {
+    "name": "java_plain",
+    "version": "1.0"
+  },
+  "license": "GPL-3.0",
+  "global": {
+    "version": "${version}"
+  },
+  "plugins": [
+    {
+      "id": "antihealthindicator",
+      "name": "AntiHealthIndicator",
+      "version": "${version}",
+      "entrypoint": "com.deathmotion.antihealthindicator.sponge.AntiHealthIndicatorPlugin",
+      "description": "Prevents hackers and modders from seeing the health of other players.",
+      "links": {
+        "homepage": "https://github.com/Bram1903/AntiHealthIndicator"
+      },
+      "contributors": [
+        {
+          "name": "Bram"
+        }
+      ],
+      "dependencies": [
+        {
+          "id": "conduit",
+          "version": "${conduit}",
+          "load-order": "after",
+          "optional": false
+        }
+      ]
+    }
+  ]
+}

@@ -6,88 +6,88 @@
 #   /_/    \_\_| |_|\__|_|_|  |_|\___|\__,_|_|\__|_| |_|_____|_| |_|\__,_|_|\___\__,_|\__\___/|_|
 #
 
-# This option determines whether the plugin will check for an update on startup.
+# Whether the plugin asks GitHub for its newest release when the server starts.
+# The request sends nothing but itself.
 update-checker:
   enabled: true
 
-  # When an update is found, should it be printed to the console?
+  # When a newer release exists, should one line say so in the console?
   print-to-console: true
 
-  # When an update is found, should players with the permission "AntiHealthIndicator.Notify" be notified?
+  # When a newer release exists, should players with the permission "AntiHealthIndicator.Notify" be told as they join?
   notify-in-game: true
 
-# These options determine what information should be spoofed.
+# These options decide what is hidden. A player with the permission "AntiHealthIndicator.Bypass" sees everything.
 spoof:
-  # Prevents the player from receiving the current saturation of their food bar,
-  # which can be used by mods or cheats to determine when the food bar itself will be drained.
+  # Hides the saturation of the player's own food bar, which mods and cheats use to tell when the bar will drain.
+  # The food bar still shakes exactly as it would.
   food-saturation:
     enabled: false
 
-  # If enabled, the gamemode of the player will be spoofed to other players.
-  # This means that other players will not see the actual gamemode of the player.
-  # For example, if a player is in creative mode, other players will see the player in survival mode.
-  # Note: Players in spectator will not be spoofed to prevent issues.
+  # Shows every other player as in survival mode in the player list, so creative and adventure mode are hidden.
+  # Players in spectator mode are shown as they are, since the client draws a spectator as a head only.
   gamemode:
     enabled: true
 
-  # Prevents the health of team members from being sent to the players due to being on the same team.
-  # Some bad plugins use minecraft teams to color names, etc. and this can be used to determine health.
-  # If this causes issues with other plugins that use teams, you can disable this.
+  # Hides the scores of every objective shown as hearts, such as a health objective in the player list or below a
+  # name. The scores of the player's own name stay real.
   team-scoreboard:
     enabled: true
 
-  # These options determine what entity data should be spoofed.
-  entity-data:
-    # If disabled, none of the following settings will have any effect.
+  # Hides the attributes of other entities that tell what the server keeps private: their maximum health and
+  # absorption, armour, speed, jump strength, luck, attack speed, and the attributes their effects and
+  # enchantments change. What the client needs to draw an entity, such as its size, stays real, and so does
+  # everything of the entity the player rides.
+  attributes:
     enabled: true
 
-    # If enabled, metadata (like health, absorption, etc.) will only be hidden for other players.
-    # Entities other than players are ignored (like mobs, animals, etc.).
+  # These options decide what entity data is hidden.
+  entity-data:
+    # If disabled, none of the following settings, apart from the items, have any effect.
+    enabled: true
+
+    # If enabled, only other players have their entity data hidden, and other entities, such as mobs, are not.
     players-only:
       enabled: false
 
-    # If enabled, hides the oxygen value of other entities.
+    # If enabled, hides the air of other entities, which shows as full.
     air-ticks:
       enabled: true
 
-    # If enabled, masks the health of other entities. Other players cannot see these entities' health.
+    # If enabled, hides the health of other entities.
+    # It stays real where the client needs it: the entity the player rides, a wither and an ender dragon, and a tamed
+    # wolf, whose tail shows its health. An iron golem keeps its cracks.
     health:
       enabled: true
 
-      # The health that will be used for spoofing (Must be between 1 and 2147483647).
+      # The health that is shown, at least 1. An entity whose maximum health is lower shows its maximum.
       spoof-value: 20
 
-      # If enabled, the spoofed health won't be statically set to the above setting but will instead be randomly chosen between 1 and the above value as a maximum
+      # If enabled, the health shown is a random value from 1 up to the one above, new each time it changes.
       randomize: true
 
     # If enabled, hides the absorption of other players.
     absorption:
       enabled: true
 
-    # if enabled, hides the amount of experience of other players.
+    # If enabled, hides the score of other players, which grows with the experience they gain.
     xp:
       enabled: true
 
-    # If enabled, hides certain information about other players their held or wearing items.
+    # If enabled, hides certain information about the items other players and entities hold and wear.
     items:
       enabled: true
 
-      # If enabled, hides the number of items in a stack the player is holding.
-      # For example, if a player holds a block, it won't show the number of blocks in the stack
+      # If enabled, every stack shows as one item.
       stack-amount:
         enabled: true
 
-      # If enabled, hides the durability of other players items (e.g., tools, armor).
+      # If enabled, every item shows as undamaged. A broken elytra held or worn on the head still shows as broken,
+      # and wolf armour keeps its cracks.
       durability:
         enabled: true
 
-      # If enabled, hides the enchantments of other players items (e.g., tools, armor).
-      # For example, if a player holds a sword with sharpness 5, it won't show the sharpness enchantment.
-      # But rather Luck of the Sea I, which is not true, but we need to apply at least one enchantment
-      # client-side, otherwise the client will render the item as if not enchanted.
+      # If enabled, hides the enchantments of items, which still glint as enchanted ones do.
+      # Releases 1.11 to 1.20.4 need one enchantment to show the glint, and Fortune III is sent there.
       enchantments:
         enabled: true
-
-debug:
-  # If enabled, the plugin will print debug messages to players with the permission "AntiHealthIndicator.Debug".
-  enabled: false

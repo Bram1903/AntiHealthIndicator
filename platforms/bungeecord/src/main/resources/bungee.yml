@@ -1,21 +1,6 @@
 name: AntiHealthIndicator
+version: '${version}'
+main: com.deathmotion.antihealthindicator.bungeecord.AntiHealthIndicatorPlugin
+depends: [Conduit]
 author: Bram
-description: A plugin that prevents hackers and modders from seeing the health of other players.
-website: https://github.com/Bram1903/AntiHealthIndicator
-main: com.deathmotion.antihealthindicator.AHIBungee
-version: ${version}
-permissions:
-  AntiHealthIndicator.Notify:
-    description: "This permission allows players to be notified when an update is found."
-    default: op
-  AntiHealthIndicator.Bypass:
-    description: "This permission prevents the player from receiving spoofed data."
-    default: false
-  AntiHealthIndicator.Reload:
-    description: "This permission allows players to reload the configuration."
-    default: op
-  AntiHealthIndicator.Debug:
-    description: "This permission allows players to see debug messages."
-    default: op
-depends:
-  - packetevents
+description: Prevents hackers and modders from seeing the health of other players.

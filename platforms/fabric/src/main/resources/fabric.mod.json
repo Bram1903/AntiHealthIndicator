@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "antihealthindicator",
+  "version": "${version}",
+  "name": "AntiHealthIndicator",
+  "description": "Prevents hackers and modders from seeing the health of other players.",
+  "authors": ["Bram"],
+  "contact": {
+    "homepage": "https://github.com/Bram1903/AntiHealthIndicator"
+  },
+  "license": "GPL-3.0",
+  "environment": "server",
+  "entrypoints": {
+    "main": [
+      "com.deathmotion.antihealthindicator.fabric.AntiHealthIndicatorMod"
+    ]
+  },
+  "depends": {
+    "conduit": "*"
+  }
+}

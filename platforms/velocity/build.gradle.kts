@@ -1,20 +1,15 @@
 plugins {
-    antihealthindicator.`java-conventions`
+    id("antihealthindicator.platform")
 }
 
-repositories {
-    maven {
-        name = "papermc"
-        url = uri("https://repo.papermc.io/repository/maven-public/")
+// Velocity 4 runs on Java 25 alone, and the plugin is compiled for 21 all the same
+configurations.compileClasspath {
+    attributes {
+        attribute(TargetJvmVersion.TARGET_JVM_VERSION_ATTRIBUTE, 25)
     }
 }
 
 dependencies {
-    implementation(project(":common"))
-    compileOnly(libs.velocity)
-    compileOnly(libs.packetevents.velocity)
-    annotationProcessor(libs.velocity)
-    annotationProcessor(libs.lombok)
+    compileOnly(libs.conduit.api.velocity)
+    compileOnly(libs.velocity.api)
 }
-
-tasks.register("generateTemplates") {}

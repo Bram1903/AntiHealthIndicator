@@ -1,40 +1,46 @@
 [versions]
-adventure = "4.25.0"
-packetevents = "2.13.0"
-guava = "33.3.1-jre"
-paper = "1.21.10-R0.1-SNAPSHOT"
-velocity = "3.4.0-SNAPSHOT"
-bungeecord = "1.21-R0.2-SNAPSHOT"
-sponge = "14.0.0"
-snakeyaml = "2.2"
-run-paper = "3.0.2"
-lombok = "1.18.42"
-shadow = "9.4.1"
-spongeGradle = "2.3.0"
+# the versions of each platform's API are the ones Conduit's own modules compile against
+bungeecord-api = "1.21-R0.4"
+conduit = "0.1.0-SNAPSHOT"
+fabric-loader = "0.20.1"
+jspecify = "1.0.1"
+junit = "6.1.3"
+log4j = "2.8.1"
+minestom = "2026.12.08a-26.4"
+neoforge-bus = "8.0.2"
+neoforge-loader = "4.0.45"
+neoforge-maven-artifact = "3.8.5"
+neoforge-mergetool = "2.0.0"
+palantir-java-format = "2.103.0"
+paper-api = "1.21.4-R0.1-SNAPSHOT"
+slf4j = "2.0.20"
+sponge-api = "10.0.0"
+spotless-plugin = "8.12.0"
+velocity-api = "4.3.1"
 
 [libraries]
-adventure-api = { group = "net.kyori", name = "adventure-api", version.ref = "adventure" }
-adventure-text-serializer-gson = { group = "net.kyori", name = "adventure-text-serializer-gson", version.ref = "adventure" }
-adventure-text-serializer-legacy = { group = "net.kyori", name = "adventure-text-serializer-legacy", version.ref = "adventure" }
-packetevents-api = { group = "com.github.retrooper", name = "packetevents-api", version.ref = "packetevents" }
-packetevents-spigot = { group = "com.github.retrooper", name = "packetevents-spigot", version.ref = "packetevents" }
-packetevents-velocity = { group = "com.github.retrooper", name = "packetevents-velocity", version.ref = "packetevents" }
-packetevents-bungeecord = { group = "com.github.retrooper", name = "packetevents-bungeecord", version.ref = "packetevents" }
-packetevents-sponge = { group = "com.github.retrooper", name = "packetevents-sponge", version.ref = "packetevents" }
-snakeyaml = { group = "org.yaml", name = "snakeyaml", version.ref = "snakeyaml" }
-lombok = { group = "org.projectlombok", name = "lombok", version.ref = "lombok" }
-guava = { group = "com.google.guava", name = "guava", version.ref = "guava" }
-paper = { group = "io.papermc.paper", name = "paper-api", version.ref = "paper" }
-velocity = { group = "com.velocitypowered", name = "velocity-api", version.ref = "velocity" }
-bungeecord = { group = "net.md-5", name = "bungeecord-api", version.ref = "bungeecord" }
-sponge = { group = "org.spongepowered", name = "spongeapi", version.ref = "sponge" }
-
-[bundles]
-adventure = ["adventure-api"]
-adventure-serializers = ["adventure-text-serializer-gson", "adventure-text-serializer-legacy"]
-
-[plugins]
-run-paper = { id = "xyz.jpenilla.run-paper", version.ref = "run-paper" }
-run-velocity = { id = "xyz.jpenilla.run-velocity", version.ref = "run-paper" }
-shadow = { id = "com.gradleup.shadow", version.ref = "shadow" }
-spongeGradle = { id = "org.spongepowered.gradle.plugin", version.ref = "spongeGradle" }
+bungeecord-api = { module = "net.md-5:bungeecord-api", version.ref = "bungeecord-api" }
+conduit-api = { module = "com.deathmotion.conduit:conduit-api", version.ref = "conduit" }
+conduit-api-bungeecord = { module = "com.deathmotion.conduit:conduit-api-bungeecord", version.ref = "conduit" }
+conduit-api-fabric = { module = "com.deathmotion.conduit:conduit-api-fabric", version.ref = "conduit" }
+conduit-api-minestom = { module = "com.deathmotion.conduit:conduit-api-minestom", version.ref = "conduit" }
+conduit-api-neoforge = { module = "com.deathmotion.conduit:conduit-api-neoforge", version.ref = "conduit" }
+conduit-api-paper = { module = "com.deathmotion.conduit:conduit-api-paper", version.ref = "conduit" }
+conduit-api-sponge = { module = "com.deathmotion.conduit:conduit-api-sponge", version.ref = "conduit" }
+conduit-api-velocity = { module = "com.deathmotion.conduit:conduit-api-velocity", version.ref = "conduit" }
+fabric-loader = { module = "net.fabricmc:fabric-loader", version.ref = "fabric-loader" }
+jspecify = { module = "org.jspecify:jspecify", version.ref = "jspecify" }
+junit-bom = { module = "org.junit:junit-bom", version.ref = "junit" }
+junit-jupiter = { module = "org.junit.jupiter:junit-jupiter" }
+junit-platform-launcher = { module = "org.junit.platform:junit-platform-launcher" }
+log4j-api = { module = "org.apache.logging.log4j:log4j-api", version.ref = "log4j" }
+minestom = { module = "net.minestom:minestom", version.ref = "minestom" }
+neoforge-bus = { module = "net.neoforged:bus", version.ref = "neoforge-bus" }
+neoforge-loader = { module = "net.neoforged.fancymodloader:loader", version.ref = "neoforge-loader" }
+neoforge-maven-artifact = { module = "org.apache.maven:maven-artifact", version.ref = "neoforge-maven-artifact" }
+neoforge-mergetool = { module = "net.neoforged:mergetool", version.ref = "neoforge-mergetool" }
+paper-api = { module = "io.papermc.paper:paper-api", version.ref = "paper-api" }
+slf4j-api = { module = "org.slf4j:slf4j-api", version.ref = "slf4j" }
+sponge-api = { module = "org.spongepowered:spongeapi", version.ref = "sponge-api" }
+spotless-gradle-plugin = { module = "com.diffplug.spotless:spotless-plugin-gradle", version.ref = "spotless-plugin" }
+velocity-api = { module = "com.velocitypowered:velocity-api", version.ref = "velocity-api" }
